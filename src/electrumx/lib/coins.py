@@ -1278,6 +1278,42 @@ class DogecoinTestnet(Dogecoin):
                     '4d7049f45189db5664f3c4d07350559e')
 
 
+class AustraliaCash(AuxPowMixin, Coin):
+    """AustraliaCash mainnet."""
+    NAME = "AustraliaCash"
+    SHORTNAME = "AUS"
+    NET = "mainnet"
+    P2PKH_VERBYTE = bytes.fromhex("17")
+    # AustraliaCash accepts both legacy script prefixes.
+    P2SH_VERBYTES = (bytes.fromhex("05"), bytes.fromhex("3f"))
+    GENESIS_HASH = ('aa43989047f144331fc6400859c691b1'
+                    '1c0e111ead1977511d340860c1c5ad1f')
+    RPC_PORT = 1987
+    TX_COUNT = 1
+    TX_COUNT_HEIGHT = 1
+    TX_PER_BLOCK = 1
+    DESERIALIZER = lib_tx.DeserializerAuxPowSegWit
+
+
+class AustraliaCashTestnet(AustraliaCash):
+    """AustraliaCash testnet."""
+    SHORTNAME = "tAUS"
+    NET = "testnet"
+    GENESIS_HASH = ('32fbb5ecde32b9506eec7e75efd9d390'
+                    'f7e9d3dc06aa7a9a430f0a131307be7e')
+    RPC_PORT = 11987
+
+
+class AustraliaCashRegtest(AustraliaCash):
+    """AustraliaCash regression test network."""
+    SHORTNAME = "rAUS"
+    NET = "regtest"
+    GENESIS_HASH = ('530827f38f93b43ed12af0b3ad25a288'
+                    'dc02ed74d6d7857862df51fc56c416f9')
+    RPC_PORT = 19443
+    PEERS = []
+
+
 # Source: https://github.com/dashpay/dash
 class Dash(Coin):
     NAME = "Dash"
