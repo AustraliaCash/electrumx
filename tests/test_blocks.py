@@ -55,6 +55,8 @@ def _does_coin_require_testcase(coin: Coin) -> bool:
         coins.Sibcoin,
         coins.CanadaeCoin,
         coins.Auroracoin,
+        # AUS genesis and AuxPoW block fixtures will be added once captured from Core.
+        coins.AustraliaCash,
     ]:
         return False
     return True
