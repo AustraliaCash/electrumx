@@ -8,7 +8,8 @@ from electrumx.lib.coins import (
     AustraliaCashTestnet,
     Coin,
 )
-from electrumx.lib.hash import double_sha256
+from electrumx.lib.hash import double_sha256, hash_to_hex_str
+import struct
 
 
 NETWORKS = (
@@ -93,3 +94,25 @@ def test_australiacash_non_auxpow_header_is_80_bytes():
 
     assert parsed_header == header
     assert AustraliaCash.header_hash_rev(parsed_header) == double_sha256(header)
+
+
+GENESIS_HEADERS = (
+    (AustraliaCash, 1542015250, 0x1e0ffff0, 2084598007,
+     "273a20070d7cb57e4c77354d8bd5e01c1cf7d96ad32d91a7b7d183e30da12ef5"),
+    (AustraliaCashTestnet, 1541015250, 0x1e0ffff0, 319977,
+     "273a20070d7cb57e4c77354d8bd5e01c1cf7d96ad32d91a7b7d183e30da12ef5"),
+    (AustraliaCashRegtest, 1296688602, 0x207fffff, 0,
+     "97ddfbbae6be97fd6cdf3e7ca13232a3afff2353e29badfab7f73011edd4ced9"),
+)
+
+
+@pytest.mark.parametrize("coin,timestamp,bits,nonce,merkle_root", GENESIS_HEADERS)
+def test_australiacash_genesis_header_hash(coin, timestamp, bits, nonce, merkle_root):
+    header = (
+        struct.pack("<I", 1) +
+        bytes(32) +
+        bytes.fromhex(merkle_root)[::-1] +
+        struct.pack("<III", timestamp, bits, nonce)
+    )
+
+    assert hash_to_hex_str(coin.header_hash_rev(header)) == coin.GENESIS_HASH
