@@ -981,7 +981,6 @@ class BitcoinNolnet(BitcoinCash):
     TX_COUNT_HEIGHT = 8617
     TX_PER_BLOCK = 50
     RPC_PORT = 28332
-    PEER_DEFAULT_PORTS = {'t': '52001', 's': '52002'}
 
 
 # Source: https://github.com/sumcoinlabs/sumcoin
