@@ -55,6 +55,8 @@ def _does_coin_require_testcase(coin: Coin) -> bool:
         coins.Sibcoin,
         coins.CanadaeCoin,
         coins.Auroracoin,
+        # Remove once a real AUS block fixture is available.
+        coins.AustraliaCash,
     ]:
         return False
     return True
